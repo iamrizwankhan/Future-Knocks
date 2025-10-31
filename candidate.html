@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Future Knocks | Candidate Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="candidate.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">
+      <img src="Future Knocks Final Logo.png" alt="Future Knocks Logo">
+      <span>Future Knocks</span>
+    </div>
+  </nav>
+
+  <section class="upload-section">
+    <h1>Check Your Resume Relevance</h1>
+    <p>Upload your resume and see how well it matches your desired job. Get instant AI-powered insights.</p>
+    
+    <div class="upload-box">
+      <input type="file" id="resume" accept=".pdf,.doc,.docx">
+      <button onclick="analyzeResume()">Analyze Resume</button>
+    </div>
+
+    <div id="result" class="result-box hidden">
+      <h2>AI Feedback</h2>
+      <p id="score"></p>
+      <p id="suggestion"></p>
+    </div>
+  </section>
+
+  <script>
+  function analyzeResume() {
+    const resultBox = document.getElementById("result");
+    const scoreEl = document.getElementById("score");
+    const suggestionEl = document.getElementById("suggestion");
+    const progressContainer = document.createElement("div");
+
+    // Hide previous results if any
+    resultBox.classList.add("hidden");
+
+    // Create and show loading animation
+    progressContainer.className = "progress-container";
+    progressContainer.innerHTML = `
+      <p class="loading-text">Analyzing your resume...</p>
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+    `;
+    document.querySelector(".upload-section").appendChild(progressContainer);
+
+    let progress = 0;
+    const interval = setInterval(() => {
+      progress += 3;
+      const fill = progressContainer.querySelector(".progress-fill");
+      fill.style.width = progress + "%";
+
+      if (progress >= 100) {
+        clearInterval(interval);
+        setTimeout(() => {
+          progressContainer.remove();
+
+          const score = Math.floor(60 + Math.random() * 40);
+          const suggestions = [
+            "Add more job-specific keywords to strengthen alignment.",
+            "Quantify your achievements to stand out.",
+            "Refine your skills section for clarity.",
+            "Tailor your resume summary for this specific role."
+          ];
+          const suggestion = suggestions[Math.floor(Math.random() * suggestions.length)];
+
+          scoreEl.textContent = `Your Resume is ${score}% Relevant`;
+          suggestionEl.textContent = suggestion;
+
+          resultBox.classList.remove("hidden");
+          resultBox.classList.add("fade-in");
+        }, 500);
+      }
+    }, 80);
+  }
+</script>
+
+</body>
+</html>

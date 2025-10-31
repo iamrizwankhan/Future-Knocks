@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Portal | Future Knocks</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="navbar">
+    <div class="nav-logo">
+      <img src="FutureKnocksLogo.png" alt="Future Knocks Logo" class="logo-img" />
+      <h2>Future Knocks</h2>
+    </div>
+    <p class="tagline">Empowering Businesses, Enhancing Processes, Elevating People</p>
+  </header>
+
+  <section class="portal full-center">
+    <div class="portal-box">
+      <h1>Company Portal</h1>
+      <p class="subtitle">Upload your Job Description and CVs — let AI shortlist the most relevant candidates instantly.</p>
+
+      <div class="upload-area">
+        <label>Job Description:</label>
+        <input type="file" id="jdInput" accept=".pdf,.doc,.docx">
+        <label>Candidate CVs:</label>
+        <input type="file" id="cvInput" multiple accept=".pdf,.doc,.docx">
+        <button onclick="startCompanyAnalysis()">Analyze Candidates</button>
+      </div>
+
+      <div id="companyResult" class="result-table"></div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Future Knocks — All Rights Reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
